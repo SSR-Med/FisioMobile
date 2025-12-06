@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:FisioMobile.ViewModels"
+             x:Class="FisioMobile.Views.SesionesPage"
+             x:DataType="viewmodels:SesionesViewModel"
+             Title="Sesiones">
+    
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="15">
+            <Label Text="Calendario de Sesiones" 
+                   FontSize="24" 
+                   FontAttributes="Bold"/>
+
+            <Label Text="{Binding ErrorMessage}" 
+                   TextColor="Red" 
+                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotEmptyConverter}}"/>
+
+            <!-- Calendar Navigation -->
+            <Grid ColumnDefinitions="Auto,*,Auto" Padding="10">
+                <Button Grid.Column="0" 
+                        Text="◄" 
+                        Command="{Binding PreviousMonthCommand}"
+                        BackgroundColor="#007AFF"
+                        TextColor="White"
+                        WidthRequest="50"/>
+                <Label Grid.Column="1" 
+                       Text="{Binding CurrentMonth, StringFormat='{0:MMMM yyyy}'}"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+                <Button Grid.Column="2" 
+                        Text="►" 
+                        Command="{Binding NextMonthCommand}"
+                        BackgroundColor="#007AFF"
+                        TextColor="White"
+                        WidthRequest="50"/>
+            </Grid>
+
+            <!-- Calendar Header -->
+            <Grid ColumnDefinitions="*,*,*,*,*,*,*">
+                <Label Grid.Column="0" Text="Dom" HorizontalOptions="Center" FontAttributes="Bold"/>
+                <Label Grid.Column="1" Text="Lun" HorizontalOptions="Center" FontAttributes="Bold"/>
+                <Label Grid.Column="2" Text="Mar" HorizontalOptions="Center" FontAttributes="Bold"/>
+                <Label Grid.Column="3" Text="Mié" HorizontalOptions="Center" FontAttributes="Bold"/>
+                <Label Grid.Column="4" Text="Jue" HorizontalOptions="Center" FontAttributes="Bold"/>
+                <Label Grid.Column="5" Text="Vie" HorizontalOptions="Center" FontAttributes="Bold"/>
+                <Label Grid.Column="6" Text="Sáb" HorizontalOptions="Center" FontAttributes="Bold"/>
+            </Grid>
+
+            <!-- Calendar Grid -->
+            <CollectionView ItemsSource="{Binding CalendarDays}">
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical" 
+                                    Span="7"
+                                    HorizontalItemSpacing="5"
+                                    VerticalItemSpacing="5"/>
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="viewmodels:CalendarDay">
+                        <Border StrokeThickness="1"
+                                HeightRequest="50"
+                                BackgroundColor="{Binding ., Converter={StaticResource CalendarDayToColorConverter}}">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="5"/>
+                            </Border.StrokeShape>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer 
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SesionesViewModel}}, Path=SelectDayCommand}"
+                                    CommandParameter="{Binding .}"/>
+                            </Border.GestureRecognizers>
+                            <Grid>
+                                <Label Text="{Binding Day}"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"
+                                       IsVisible="{Binding IsEmpty, Converter={StaticResource InvertedBoolConverter}}"/>
+                                <Label Text="✓"
+                                       TextColor="White"
+                                       FontSize="20"
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="End"
+                                       VerticalOptions="Start"
+                                       Margin="5"
+                                       IsVisible="{Binding IsConfirmed}"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Legend -->
+            <Border Stroke="#E0E0E0" StrokeThickness="1" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Leyenda" FontAttributes="Bold"/>
+                    <HorizontalStackLayout Spacing="10">
+                        <BoxView Color="#E3F2FD" WidthRequest="30" HeightRequest="30"/>
+                        <Label Text="Día actual" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="10">
+                        <BoxView Color="#FFF9C4" WidthRequest="30" HeightRequest="30"/>
+                        <Label Text="Sesión pendiente" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="10">
+                        <BoxView Color="#C8E6C9" WidthRequest="30" HeightRequest="30"/>
+                        <Label Text="Sesión confirmada" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Add Session Button -->
+            <Button Text="{Binding ShowAddForm, Converter={StaticResource BoolToAddButtonConverter}}" 
+                    Command="{Binding ToggleAddFormCommand}"
+                    BackgroundColor="#34C759"
+                    TextColor="White"/>
+
+            <!-- Add Session Form -->
+            <Border Stroke="#E0E0E0" 
+                    StrokeThickness="1" 
+                    Padding="15"
+                    IsVisible="{Binding ShowAddForm}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Nueva Sesión" FontAttributes="Bold"/>
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Fecha de la Sesión *"/>
+                        <DatePicker Date="{Binding NewSesionFecha}"/>
+                    </VerticalStackLayout>
+                    <Button Text="Agregar Sesión" 
+                            Command="{Binding AddSesionCommand}"
+                            BackgroundColor="#007AFF"
+                            TextColor="White"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Session Details for Selected Date -->
+            <Border Stroke="#E0E0E0" StrokeThickness="1" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{Binding SelectedDate, StringFormat='Sesión del {0:dd/MM/yyyy}'}" 
+                           FontAttributes="Bold"
+                           FontSize="16"/>
+                    
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="No hay sesión programada para este día"
+                               IsVisible="{Binding SelectedDate, Converter={StaticResource DateHasSesionConverter}}"/>
+                        
+                        <HorizontalStackLayout Spacing="10">
+                            <Button Text="Confirmar/Desconfirmar" 
+                                    Command="{Binding ToggleConfirmSesionCommand}"
+                                    CommandParameter="{Binding SelectedDate}"
+                                    BackgroundColor="#FF9500"
+                                    TextColor="White"
+                                    IsVisible="{Binding SelectedDate, Converter={StaticResource DateHasSesionConverter}}"/>
+                            <Button Text="Eliminar" 
+                                    Command="{Binding DeleteSesionCommand}"
+                                    CommandParameter="{Binding SelectedDate}"
+                                    BackgroundColor="Red"
+                                    TextColor="White"
+                                    IsVisible="{Binding SelectedDate, Converter={StaticResource DateHasSesionConverter}}"/>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                             IsVisible="{Binding IsLoading}"
+                             Color="#007AFF"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

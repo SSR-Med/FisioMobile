@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:FisioMobile.ViewModels"
+             x:Class="FisioMobile.Views.ParametrosPage"
+             x:DataType="viewmodels:ParametrosViewModel"
+             Title="Parámetros">
+    
+    <Grid RowDefinitions="Auto,*,Auto" Padding="20">
+        <!-- Header -->
+        <VerticalStackLayout Grid.Row="0" Spacing="10">
+            <Label Text="Gestión de Parámetros" 
+                   FontSize="24" 
+                   FontAttributes="Bold"/>
+            
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Tipos de Documento" 
+                        Command="{Binding ChangeKeyCommand}"
+                        CommandParameter="tipo_documento"
+                        BackgroundColor="{Binding SelectedKey, Converter={StaticResource KeyToColorConverter}, ConverterParameter='tipo_documento'}"/>
+                <Button Text="Patologías" 
+                        Command="{Binding ChangeKeyCommand}"
+                        CommandParameter="patologia"
+                        BackgroundColor="{Binding SelectedKey, Converter={StaticResource KeyToColorConverter}, ConverterParameter='patologia'}"/>
+            </HorizontalStackLayout>
+
+            <Label Text="{Binding ErrorMessage}" 
+                   TextColor="Red" 
+                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotEmptyConverter}}"/>
+        </VerticalStackLayout>
+
+        <!-- List -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="10" Margin="0,20,0,0">
+                <CollectionView ItemsSource="{Binding Parametros}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Stroke="#E0E0E0" 
+                                    StrokeThickness="1" 
+                                    Padding="15" 
+                                    Margin="0,5">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Grid.Column="0" 
+                                           Text="{Binding Value}" 
+                                           VerticalOptions="Center"/>
+                                    <Button Grid.Column="1" 
+                                            Text="Eliminar" 
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:ParametrosViewModel}}, Path=DeleteParametroCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="Red"
+                                            TextColor="White"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Add New -->
+        <Border Grid.Row="2" 
+                Stroke="#E0E0E0" 
+                StrokeThickness="1" 
+                Padding="15" 
+                Margin="0,20,0,0">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Agregar Nuevo Valor" FontAttributes="Bold"/>
+                <Entry Placeholder="Ingrese el valor" 
+                       Text="{Binding NewValue}"/>
+                <Button Text="Agregar" 
+                        Command="{Binding AddParametroCommand}"
+                        BackgroundColor="#007AFF"
+                        TextColor="White"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <ActivityIndicator Grid.Row="0" 
+                          Grid.RowSpan="3"
+                          IsRunning="{Binding IsLoading}"
+                          IsVisible="{Binding IsLoading}"
+                          Color="#007AFF"
+                          VerticalOptions="Center"
+                          HorizontalOptions="Center"/>
+    </Grid>
+</ContentPage>

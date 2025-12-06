@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:FisioMobile.ViewModels"
+             x:Class="FisioMobile.Views.DiagnosticosPage"
+             x:DataType="viewmodels:DiagnosticosViewModel"
+             Title="Diagnósticos">
+    
+    <Grid RowDefinitions="Auto,*,Auto" Padding="20">
+        <!-- Header -->
+        <VerticalStackLayout Grid.Row="0" Spacing="10">
+            <Label Text="Diagnósticos del Paciente" 
+                   FontSize="24" 
+                   FontAttributes="Bold"/>
+
+            <Button Text="{Binding ShowAddForm, Converter={StaticResource BoolToAddButtonConverter}}" 
+                    Command="{Binding ToggleAddFormCommand}"
+                    BackgroundColor="#34C759"
+                    TextColor="White"/>
+
+            <Label Text="{Binding ErrorMessage}" 
+                   TextColor="Red" 
+                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotEmptyConverter}}"/>
+
+            <!-- Add Form -->
+            <Border Stroke="#E0E0E0" 
+                    StrokeThickness="1" 
+                    Padding="15"
+                    IsVisible="{Binding ShowAddForm}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Nuevo Diagnóstico" FontAttributes="Bold"/>
+                    
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Patología *"/>
+                        <Entry Text="{Binding Patologia}" 
+                               Placeholder="Ej: Lumbalgia"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Número de Terapias *"/>
+                        <Entry Text="{Binding NumeroTerapias}" 
+                               Placeholder="Ej: 10"
+                               Keyboard="Numeric"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Fecha de Alta *"/>
+                        <DatePicker Date="{Binding FechaAlta}"/>
+                    </VerticalStackLayout>
+
+                    <Button Text="Agregar Diagnóstico" 
+                            Command="{Binding AddDiagnosticoCommand}"
+                            BackgroundColor="#007AFF"
+                            TextColor="White"/>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- List -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="10" Margin="0,20,0,0">
+                <CollectionView ItemsSource="{Binding Diagnosticos}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Stroke="#E0E0E0" 
+                                    StrokeThickness="1" 
+                                    Padding="15" 
+                                    Margin="0,5">
+                                <Grid ColumnDefinitions="*,Auto,Auto">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="5">
+                                        <Label Text="{Binding Patologia}" 
+                                               FontAttributes="Bold"
+                                               FontSize="16"/>
+                                        <Label Text="{Binding NumeroTerapias, StringFormat='Terapias: {0}'}"
+                                               FontSize="14"/>
+                                        <Label Text="{Binding FechaAlta, StringFormat='Fecha Alta: {0:dd/MM/yyyy}'}"
+                                               FontSize="12"
+                                               TextColor="Gray"/>
+                                    </VerticalStackLayout>
+                                    <Button Grid.Column="1" 
+                                            Text="Sesiones" 
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:DiagnosticosViewModel}}, Path=NavigateToSesionesCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="#007AFF"
+                                            TextColor="White"
+                                            Margin="5,0"/>
+                                    <Button Grid.Column="2" 
+                                            Text="Eliminar" 
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:DiagnosticosViewModel}}, Path=DeleteDiagnosticoCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="Red"
+                                            TextColor="White"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <ActivityIndicator Grid.Row="0" 
+                          Grid.RowSpan="3"
+                          IsRunning="{Binding IsLoading}"
+                          IsVisible="{Binding IsLoading}"
+                          Color="#007AFF"
+                          VerticalOptions="Center"
+                          HorizontalOptions="Center"/>
+    </Grid>
+</ContentPage>

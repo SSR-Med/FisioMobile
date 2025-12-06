@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:FisioMobile.ViewModels"
+             x:Class="FisioMobile.Views.PacienteDetailPage"
+             x:DataType="viewmodels:PacienteDetailViewModel"
+             Title="{Binding IsEditMode, Converter={StaticResource BoolToTitleConverter}}">
+    
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="15">
+            <Label Text="{Binding IsEditMode, Converter={StaticResource BoolToHeaderConverter}}" 
+                   FontSize="24" 
+                   FontAttributes="Bold"/>
+
+            <Label Text="{Binding ErrorMessage}" 
+                   TextColor="Red" 
+                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotEmptyConverter}}"/>
+
+            <Border Stroke="#E0E0E0" StrokeThickness="1" Padding="15">
+                <VerticalStackLayout Spacing="15">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Tipo de Documento *" FontAttributes="Bold"/>
+                        <Entry Text="{Binding TipoDocumento}" 
+                               Placeholder="Ej: Cédula de Ciudadanía"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Número de Documento *" FontAttributes="Bold"/>
+                        <Entry Text="{Binding NumeroDocumento}" 
+                               Placeholder="Ej: 1234567890"
+                               Keyboard="Numeric"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Nombre Completo *" FontAttributes="Bold"/>
+                        <Entry Text="{Binding Nombre}" 
+                               Placeholder="Ej: Juan Pérez"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Fecha de Nacimiento *" FontAttributes="Bold"/>
+                        <DatePicker Date="{Binding FechaNacimiento}"
+                                   MaximumDate="{x:Static x:DateTime.Today}"/>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Button Text="Guardar" 
+                        Command="{Binding SavePacienteCommand}"
+                        BackgroundColor="#34C759"
+                        TextColor="White"
+                        WidthRequest="120"/>
+                <Button Text="Cancelar" 
+                        Command="{Binding CancelCommand}"
+                        BackgroundColor="Gray"
+                        TextColor="White"
+                        WidthRequest="120"/>
+            </HorizontalStackLayout>
+
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                             IsVisible="{Binding IsLoading}"
+                             Color="#007AFF"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,8 +1,10 @@
 ﻿namespace FisioMobile
 {
     using FisioMobile.Infrastructure;
+    using Microsoft.Maui;
+    using Microsoft.Maui.Controls;
 
-    public partial class App : Application
+    public partial class App : Microsoft.Maui.Controls.Application
     {
         public App(IServiceProvider services)
         {

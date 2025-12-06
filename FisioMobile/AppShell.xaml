@@ -4,12 +4,22 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:FisioMobile"
-    Shell.FlyoutBehavior="Disabled"
+    xmlns:views="clr-namespace:FisioMobile.Views"
+    Shell.FlyoutBehavior="Flyout"
     Title="FisioMobile">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <FlyoutItem Title="Parámetros" Icon="settings.png">
+        <ShellContent
+            Title="Parámetros"
+            ContentTemplate="{DataTemplate views:ParametrosPage}"
+            Route="parametros" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Pacientes" Icon="people.png">
+        <ShellContent
+            Title="Pacientes"
+            ContentTemplate="{DataTemplate views:PacientesPage}"
+            Route="pacientes" />
+    </FlyoutItem>
 
 </Shell>

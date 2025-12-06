@@ -2,6 +2,7 @@
 <Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:FisioMobile"
+             xmlns:converters="clr-namespace:FisioMobile.Converters"
              x:Class="FisioMobile.App">
     <Application.Resources>
         <ResourceDictionary>
@@ -9,6 +10,15 @@
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            
+            <!-- Value Converters -->
+            <converters:StringNotEmptyConverter x:Key="StringNotEmptyConverter"/>
+            <converters:InvertedBoolConverter x:Key="InvertedBoolConverter"/>
+            <converters:BoolToTitleConverter x:Key="BoolToTitleConverter"/>
+            <converters:BoolToHeaderConverter x:Key="BoolToHeaderConverter"/>
+            <converters:BoolToAddButtonConverter x:Key="BoolToAddButtonConverter"/>
+            <converters:CalendarDayToColorConverter x:Key="CalendarDayToColorConverter"/>
+            <converters:KeyToColorConverter x:Key="KeyToColorConverter"/>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

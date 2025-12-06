@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:FisioMobile.ViewModels"
+             x:Class="FisioMobile.Views.PacientesPage"
+             x:DataType="viewmodels:PacientesViewModel"
+             Title="Pacientes">
+    
+    <Grid RowDefinitions="Auto,*,Auto" Padding="20">
+        <!-- Header & Search -->
+        <VerticalStackLayout Grid.Row="0" Spacing="15">
+            <Label Text="Gestión de Pacientes" 
+                   FontSize="24" 
+                   FontAttributes="Bold"/>
+
+            <Border Stroke="#E0E0E0" StrokeThickness="1" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Búsqueda" FontAttributes="Bold"/>
+                    <Entry Placeholder="Nombre" 
+                           Text="{Binding SearchNombre}"/>
+                    <Entry Placeholder="Tipo de Documento" 
+                           Text="{Binding SearchTipoDocumento}"/>
+                    <Entry Placeholder="Número de Documento" 
+                           Text="{Binding SearchNumeroDocumento}"/>
+                    <Button Text="Buscar" 
+                            Command="{Binding SearchCommand}"
+                            BackgroundColor="#007AFF"
+                            TextColor="White"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Nuevo Paciente" 
+                    Command="{Binding NavigateToCreateCommand}"
+                    BackgroundColor="#34C759"
+                    TextColor="White"/>
+
+            <Label Text="{Binding ErrorMessage}" 
+                   TextColor="Red" 
+                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotEmptyConverter}}"/>
+        </VerticalStackLayout>
+
+        <!-- List -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="10" Margin="0,20,0,0">
+                <CollectionView ItemsSource="{Binding Pacientes}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Stroke="#E0E0E0" 
+                                    StrokeThickness="1" 
+                                    Padding="15" 
+                                    Margin="0,5">
+                                <Grid ColumnDefinitions="*,Auto,Auto">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="5">
+                                        <Label Text="{Binding Nombre}" 
+                                               FontAttributes="Bold"
+                                               FontSize="16"/>
+                                        <Label Text="{Binding TipoDocumento, StringFormat='{0}: '}"
+                                               FontSize="14"/>
+                                        <Label Text="{Binding NumeroDocumento}"
+                                               FontSize="14"/>
+                                        <Label Text="{Binding FechaNacimiento, StringFormat='Fecha Nac: {0:dd/MM/yyyy}'}"
+                                               FontSize="12"
+                                               TextColor="Gray"/>
+                                    </VerticalStackLayout>
+                                    <Button Grid.Column="1" 
+                                            Text="Ver" 
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:PacientesViewModel}}, Path=NavigateToDetailCommand}"
+                                            CommandParameter="{Binding Id}"
+                                            BackgroundColor="#007AFF"
+                                            TextColor="White"
+                                            Margin="5,0"/>
+                                    <Button Grid.Column="2" 
+                                            Text="Eliminar" 
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:PacientesViewModel}}, Path=DeletePacienteCommand}"
+                                            CommandParameter="{Binding Id}"
+                                            BackgroundColor="Red"
+                                            TextColor="White"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Pagination -->
+        <HorizontalStackLayout Grid.Row="2" 
+                              Spacing="10" 
+                              HorizontalOptions="Center"
+                              Margin="0,20,0,0">
+            <Button Text="Anterior" 
+                    Command="{Binding PreviousPageCommand}"
+                    IsEnabled="{Binding CurrentPage, Converter={StaticResource GreaterThanConverter}, ConverterParameter=1}"/>
+            <Label Text="{Binding CurrentPage, StringFormat='Página {0}'}" 
+                   VerticalOptions="Center"/>
+            <Label Text="{Binding TotalPages, StringFormat='de {0}'}" 
+                   VerticalOptions="Center"/>
+            <Button Text="Siguiente" 
+                    Command="{Binding NextPageCommand}"
+                    IsEnabled="{Binding CurrentPage, Converter={StaticResource LessThanConverter}, ConverterParameter={Binding TotalPages}}"/>
+        </HorizontalStackLayout>
+
+        <ActivityIndicator Grid.Row="0" 
+                          Grid.RowSpan="3"
+                          IsRunning="{Binding IsLoading}"
+                          IsVisible="{Binding IsLoading}"
+                          Color="#007AFF"
+                          VerticalOptions="Center"
+                          HorizontalOptions="Center"/>
+    </Grid>
+</ContentPage>
