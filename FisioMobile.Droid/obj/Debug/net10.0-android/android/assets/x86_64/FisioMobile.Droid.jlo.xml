@@ -1,0 +1,15 @@
+<api>
+  <jcw-types>
+    <type name="MainActivity" package="crc646bd2ea8d6d7dd89f" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="crc6488302ad6e9e4df1a.MauiAppCompatActivity" partial_assembly_qualified_name="FisioMobile.Droid.MainActivity, FisioMobile.Droid">
+      <constructors>
+        <constructor name="MainActivity" method="n_.ctor:()V:" jni_signature="()V" managed_parameters="" retval="void" is_dynamically_registered="True" />
+        <constructor name="MainActivity" method="n_.ctor:(I)V:" jni_signature="(I)V" managed_parameters="System.Int32, System.Private.CoreLib" params="int p0" retval="void" is_dynamically_registered="True" super_call="p0" activate_call="p0" />
+      </constructors>
+    </type>
+    <type name="MainApplication" package="crc646bd2ea8d6d7dd89f" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="crc6488302ad6e9e4df1a.MauiApplication" is_application="True" partial_assembly_qualified_name="FisioMobile.Droid.MainApplication, FisioMobile.Droid" application_constructor="MainApplication" />
+  </jcw-types>
+  <acw-types partial-assembly-name="FisioMobile.Droid" module-name="FisioMobile.Droid.dll">
+    <type assembly-qualified-name="FisioMobile.Droid.MainActivity, FisioMobile.Droid, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="fisiomobile.droid.MainActivity" java-key="crc646bd2ea8d6d7dd89f.MainActivity" managed-key="FisioMobile.Droid.MainActivity" partial-assembly-qualified-name="FisioMobile.Droid.MainActivity, FisioMobile.Droid" />
+    <type assembly-qualified-name="FisioMobile.Droid.MainApplication, FisioMobile.Droid, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="fisiomobile.droid.MainApplication" java-key="crc646bd2ea8d6d7dd89f.MainApplication" managed-key="FisioMobile.Droid.MainApplication" partial-assembly-qualified-name="FisioMobile.Droid.MainApplication, FisioMobile.Droid" />
+  </acw-types>
+</api>
